@@ -16,19 +16,29 @@ The relay board is available without a processor for connection to an external p
 
 The board is widely sold but undocumented, so to save you time repeating my reverse-engineering, here’s what to do and an example configuration file. You will need enough skill to solder a header. 
 
-# Preparing and flashing the processor
+# The on-board processor
 
 The processor is a small sub-board mounted onto the main board by a double header. It has a PCF8574 output multiplexer on the underside of the board (no picture) to achieve the quota of 16 relays. The PCF8574 is connected to the ESP8266 by an I2C interface. The chip and I2C are supported by ESPHome.
 
-![image](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/362a7751-40cb-4ae5-9d82-c11fd31b9c37)
+Detail of processor mounted on board as sold: ![Screenshot 2024-05-13 at 18 16 31](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/7c43b8c3-b66e-4ec4-ab10-6c4ccc06bfa8)
 
-## Steps
+Underside, showing PCF8574 chip and 3V3 voltage regulator: ![ESP8266 16-channel Relay board (1)](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/1a38b0de-4736-4a59-b176-7ce94ac4fe93)
+
+
+Processor with header soldered on: ![ESP8266 16-channel Relay board (2)](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/357178de-1c84-4357-b7ee-1dedd7c3d4a6)
+
+
+Connected to FTDI adapter for flashing, with BOOT pin ("0") connected to ground to select boot mode: ![ESP8266 16-channel Relay board (3)](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/b19761ea-9fda-43b4-b79e-eca75f8807a6)
+
+# Flashing Instructions
+
 1.	Disconnect the processor sub-board from the relay board. 
 
 2.	Solder a 6-way header to the right-hand side. This will be used to flash the ESPHome firmware to it and then to connect one or two binary sensor inputs if you wish. 
 
 3.	Connect an FTDI adapter to the header pins 
 - “3V3” = Vcc
+
 - “G” = Ground
 - “T” = TX (connect to RX)
 - “R” = RX (connect to TX). 
