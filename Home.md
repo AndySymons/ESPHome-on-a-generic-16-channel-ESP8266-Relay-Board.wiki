@@ -18,7 +18,7 @@ The board is widely sold but undocumented, so to save you time repeating my reve
 
 # The on-board processor
 
-The processor is a small sub-board mounted onto the main board by a double header. It has a PCF8574 output multiplexer on the underside of the board (no picture) to achieve the quota of 16 relays. The PCF8574 is connected to the ESP8266 by an I2C interface. The chip and I2C are supported by ESPHome.
+The processor is a small sub-board mounted onto the main board by a double header. It has a PCF8574 output multiplexer on the underside of the board to achieve the quota of 16 relays. The PCF8574 is connected to the ESP8266 by I2C interface. The chip and I2C are supported by ESPHome.
 
 Detail of processor mounted on board as sold: ![Screenshot 2024-05-13 at 18 16 31](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/7c43b8c3-b66e-4ec4-ab10-6c4ccc06bfa8)
 
@@ -27,8 +27,7 @@ Underside, showing PCF8574 chip and 3V3 voltage regulator: ![ESP8266 16-channel 
 
 Processor with header soldered on: ![ESP8266 16-channel Relay board (2)](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/357178de-1c84-4357-b7ee-1dedd7c3d4a6)
 
-
-Connected to FTDI adapter for flashing, with BOOT pin ("0") connected to ground to select boot mode: ![ESP8266 16-channel Relay board (3)](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/b19761ea-9fda-43b4-b79e-eca75f8807a6)
+Processor connected to FTDI adapter for flashing, with BOOT pin ("0") connected to ground to select boot mode: ![ESP8266 16-channel Relay board (3)](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/b19761ea-9fda-43b4-b79e-eca75f8807a6)
 
 # Flashing Instructions
 
