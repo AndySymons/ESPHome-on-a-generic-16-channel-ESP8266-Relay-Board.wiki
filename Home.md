@@ -1,0 +1,61 @@
+# Introduction
+
+I bought this unbranded 16-channel relay board with onboard ESP8266 speculatively, hoping that it would work with ESPHome. I am delighted to say that it does. You can program it to operate all 16 relays and provide up to two binary inputs.
+
+
+![image](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/1e03e46d-773f-4d09-8c75-e16ff369ad23)
+
+
+# Buying the board
+
+The board can be obtained in many places, such as [AliExpress](https://www.aliexpress.us/item/1005004552957027.html) and [eBay](https://www.ebay.co.uk/itm/394154252739).
+ 
+There are 5V and 12V versions. The 12V version uses 12V relays and has extra components to provide an on-board 5V supply. The 5V version leaves off those components and uses 5V relays. In both cases, the processor sub-board coverts 5V to 3V3. 
+
+The relay board is available without a processor for connection to an external processor (Arduino, Raspberry Pi, etc.), but I am talking about the one with an ESP8266 processor included.  
+
+The board is widely sold but undocumented, so to save you time repeating my reverse-engineering, here’s what to do and an example configuration file. You will need enough skill to solder a header. 
+
+# Preparing and flashing the processor
+
+The processor is a small sub-board mounted onto the main board by a double header. It has a PCF8574 output multiplexer on the underside of the board (no picture) to achieve the quota of 16 relays. The PCF8574 is connected to the ESP8266 by an I2C interface. The chip and I2C are supported by ESPHome.
+
+![image](https://github.com/AndySymons/ESPHome-on-a-generic-16-channel-ESP8266-Relay-Board/assets/14819812/362a7751-40cb-4ae5-9d82-c11fd31b9c37)
+
+## Steps
+1.	Disconnect the processor sub-board from the relay board. 
+
+2.	Solder a 6-way header to the right-hand side. This will be used to flash the ESPHome firmware to it and then to connect one or two binary sensor inputs if you wish. 
+
+3.	Connect an FTDI adapter to the header pins 
+- “3V3” = Vcc
+- “G” = Ground
+- “T” = TX (connect to RX)
+- “R” = RX (connect to TX). 
+Have a spare jumper on the “0” = GPIO0 or BOOT pin, which you will connect to ground to initiate boot mode. 
+
+4.	Create an initial device config file with the ESPHome dashboard in the usual way. 
+
+5.	To that file append the details from the example config file below. It configures sixteen relay switches via the PCF8574 chip over i2c, and it provides two input binary sensors: input 1 on GPIO3 (“R”) and input 2 on GPIO2 (“2”). They both have pullup selected, to be connected to ground to turn on. 
+
+6.	Connect pin “0” to ground and connect the FTDI cable.  
+
+7.	Flash the file in the usual way.
+
+8.	Disconnect the processor from FTDI, remove the jumper from “0” to ground, and plug the processor back into the relay board. Power that up with 12V or 5v according to the version you have. 
+
+9.	Auto-discover it with Home Assistant and set it up as a device. It will appear with two binary sensors (the inputs) and sixteen switches (the relays). Test it! 
+
+
+# Conversion to a 12-channel board 
+
+I really wanted a 12-channel relay board and had confined space. However, it proved possible to shorten the 16-channel board by sawing off the four relays furthest from the processor. I left enough free board to drill mounting holes in the new corners, so I had to unsolder some overlapping relay pins. 
+
+The removed relays are 1, 2, 15 and 16 according to the board labelling. They have to be renumbered in the config file so that switches 1-12 are now connected to relays 3 to 14, or i2c addresses 02 to 13 respectively. 
+
+# Example code
+
+There is a get-you-started config file in the code section of this repository to illustrate by example how the PCF8574 chip and I2C are configured.
+
+
+
