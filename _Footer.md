@@ -1,0 +1,1 @@
+If you find the ideas in this Wiki useful, please [Buy Me a Coffee](https://buymeacoffee.com/andysymons)
